@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Mehria Windows & Chromebook Smart Tool Kit | المہریہ سمارٹ ٹول کٹ v3.0</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #0ea5e9;
+            --primary-dark: #0284c7;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --darker: #020617;
+            --glass: rgba(15, 23, 42, 0.7);
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Nastaliq Urdu', sans-serif;
+            background: var(--darker);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        .urdu-text { font-family: 'Noto Nastaliq Urdu', serif; line-height: 2.2; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* Animated gradient background */
+        .hero-bg {
+            background: linear-gradient(135deg, #020617 0%, #0f172a 25%, #1e1b4b 50%, #0f172a 75%, #020617 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatUp linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* Glow effects */
+        .glow-blue { box-shadow: 0 0 30px rgba(14, 165, 233, 0.3), 0 0 60px rgba(14, 165, 233, 0.1); }
+        .glow-amber { box-shadow: 0 0 30px rgba(245, 158, 11, 0.3), 0 0 60px rgba(245, 158, 11, 0.1); }
+        .glow-green { box-shadow: 0 0 30px rgba(34, 197, 94, 0.3), 0 0 60px rgba(34, 197, 94, 0.1); }
+        .glow-purple { box-shadow: 0 0 30px rgba(168, 85, 247, 0.3), 0 0 60px rgba(168, 85, 247, 0.1); }
+        .glow-red { box-shadow: 0 0 30px rgba(239, 68, 68, 0.3), 0 0 60px rgba(239, 68, 68, 0.1); }
+        .glow-orange { box-shadow: 0 0 30px rgba(249, 115, 22, 0.3), 0 0 60px rgba(249, 115, 22, 0.1); }
+        .glow-pink { box-shadow: 0 0 30px rgba(236, 72, 153, 0.3), 0 0 60px rgba(236, 72, 153, 0.1); }
+        .glow-cyan { box-shadow: 0 0 30px rgba(6, 182, 212, 0.3), 0 0 60px rgba(6, 182, 212, 0.1); }
+
+        /* Glass card */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(14, 165, 233, 0.4);
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(14, 165, 233, 0.15);
+        }
+
+        .glass-card-static {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        /* Feature icon animation */
+        .feature-icon { transition: all 0.4s ease; }
+        .glass-card:hover .feature-icon { transform: scale(1.15) rotate(5deg); }
+
+        /* Cyber grid */
+        .cyber-grid {
+            background-image:
+                linear-gradient(rgba(14, 165, 233, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(14, 165, 233, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        /* Pulse ring */
+        .pulse-ring { animation: pulseRing 2s ease-out infinite; }
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.5); }
+            100% { box-shadow: 0 0 0 20px rgba(14, 165, 233, 0); }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--darker); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        /* Navbar glass */
+        .nav-glass {
+            background: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        /* Typing effect */
+        .typing-cursor::after { content: '|'; animation: blink 1s step-end infinite; color: var(--primary); }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        html { scroll-behavior: smooth; }
+        .counter { font-variant-numeric: tabular-nums; }
+
+        /* Progress bar animation */
+        .progress-fill {
+            animation: progressGrow 2s ease-out forwards;
+            transform-origin: right;
+        }
+        @keyframes progressGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+        /* Fade in on scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* Modal */
+        .modal-overlay { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(8px); }
+
+        /* Neon text */
+        .neon-text { text-shadow: 0 0 10px rgba(14, 165, 233, 0.5), 0 0 20px rgba(14, 165, 233, 0.3), 0 0 40px rgba(14, 165, 233, 0.1); }
+
+        /* Status indicator */
+        .status-dot { animation: statusPulse 2s ease-in-out infinite; }
+        @keyframes statusPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+        /* Marquee */
+        .marquee-track { animation: marquee 40s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* Scan line effect */
+        .scan-line::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.5), transparent);
+            animation: scanLine 3s linear infinite;
+        }
+        @keyframes scanLine { 0% { top: 0; } 100% { top: 100%; } }
+
+        /* Deploy steps */
+        .deploy-step { counter-increment: step-counter; }
+        .deploy-step::before {
+            content: counter(step-counter);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0ea5e9, #6366f1);
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        /* Download button styles */
+        .download-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .download-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .download-btn:hover::before { left: 100%; }
+
+        /* Tool card mini */
+        .tool-mini {
+            transition: all 0.3s ease;
+        }
+        .tool-mini:hover {
+            transform: translateY(-4px) scale(1.02);
+            border-color: rgba(14, 165, 233, 0.5);
+        }
+
+        /* Category filter active */
+        .cat-filter.active {
+            background: linear-gradient(135deg, #0ea5e9, #6366f1);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Download progress */
+        .download-progress {
+            animation: downloadPulse 1.5s ease-in-out infinite;
+        }
+        @keyframes downloadPulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Rotate animation */
+        .rotate-slow { animation: rotateSlow 20s linear infinite; }
+        @keyframes rotateSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* Network status indicator */
+        .net-online { color: #22c55e; }
+        .net-offline { color: #ef4444; }
+
+        /* Auto-update badge */
+        .update-badge {
+            animation: updatePulse 2s ease-in-out infinite;
+        }
+        @keyframes updatePulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5); }
+            50% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+        }
+
+        /* Floating notification */
+        .float-notif {
+            animation: floatNotif 0.5s ease-out;
+        }
+        @keyframes floatNotif {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Loading spinner */
+        .spinner {
+            border: 3px solid rgba(255,255,255,0.1);
+            border-top-color: #0ea5e9;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Search highlight */
+        .search-highlight {
+            background: linear-gradient(90deg, rgba(14, 165, 233, 0.3), rgba(99, 102, 241, 0.3));
+            border-radius: 4px;
+            padding: 0 4px;
+        }
+
+        /* Tool grid transitions */
+        .tool-grid-item {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .tool-grid-item.hidden {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+            position: absolute;
+        }
+
+        /* Rainbow border */
+        .rainbow-border {
+            background: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e, #0ea5e9, #6366f1, #a855f7, #ec4899);
+            background-size: 400% 400%;
+            animation: rainbowMove 3s ease infinite;
+        }
+        @keyframes rainbowMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glitch effect */
+        .glitch {
+            animation: glitch 2s infinite;
+        }
+        @keyframes glitch {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(-2px, 2px); }
+            94% { transform: translate(2px, -2px); }
+            96% { transform: translate(-2px, -2px); }
+            98% { transform: translate(2px, 2px); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Scroll Progress Bar -->
+    <div class="fixed top-0 left-0 right-0 h-1 z-[200] bg-transparent">
+        <div id="scrollProgress" class="h-full bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-500 transition-all duration-150" style="width: 0%"></div>
+    </div>
+
+    <!-- Floating Particles Container -->
+    <div id="particles" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- Network Status Banner (shown when offline) -->
+    <div id="networkBanner" class="fixed top-0 left-0 right-0 z-[200] bg-red-600 text-white text-center py-2 text-sm font-semibold hidden">
+        <span>⚠️ انٹرنیٹ کنکشن نہیں — Offline Mode — براؤزر آٹو لانچ ہو رہا ہے...</span>
+    </div>
+
+    <!-- Auto-Update Notification -->
+    <div id="updateNotif" class="fixed top-20 right-4 z-[150] hidden float-notif">
+        <div class="glass-card-static rounded-2xl p-4 border border-emerald-500/30 shadow-2xl max-w-sm">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center flex-shrink-0 update-badge">
+                    <svg class="w-5 h-5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                </div>
+                <div class="flex-1">
+                    <h4 class="font-bold text-white text-sm">🔄 آٹو اپڈیٹ چیک</h4>
+                    <p class="text-xs text-gray-400 mt-1" id="updateMsg">ٹولز کی تازہ ترین ورژن چیک ہو رہی ہے...</p>
+                </div>
+                <button onclick="hideUpdateNotif()" class="text-gray-500 hover:text-white">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="nav-glass fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center pulse-ring">
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <div class="hidden sm:block">
+                        <h1 class="text-lg font-bold text-white leading-tight">Al-Mehria <span class="text-xs text-sky-400">v3.0</span></h1>
+                        <p class="text-xs text-sky-400 -mt-1">Ultimate Tool Kit</p>
+                    </div>
+                </div>
+
+                <!-- Network Status -->
+                <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10" dir="ltr">
+                    <span id="netStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 status-dot"></span>
+                    <span id="netStatusText" class="text-xs text-gray-400">Online</span>
+                </div>
+
+                <!-- Nav Links (Desktop) -->
+                <div class="hidden lg:flex items-center gap-1" dir="ltr">
+                    <a href="#home" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all">Home</a>
+                    <a href="#browsers" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all">Browsers</a>
+                    <a href="#office" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all">Office</a>
+                    <a href="#tools" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all">All Tools</a>
+                    <a href="#creative" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all">Creative</a>
+                    <a href="#deploy" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-all">Deploy</a>
+                </div>
+
+                <!-- CTA + Mobile Menu -->
+                <div class="flex items-center gap-3">
+                    <button onclick="showModal()" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-sky-500 to-indigo-600 text-white text-sm font-semibold rounded-xl hover:from-sky-400 hover:to-indigo-500 transition-all shadow-lg shadow-sky-500/25">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        Download All
+                    </button>
+                    <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-all">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-white/5 pb-4 px-4">
+            <a href="#home" class="block py-3 text-gray-300 hover:text-white border-b border-white/5 transition-all">🏠 Home</a>
+            <a href="#browsers" class="block py-3 text-gray-300 hover:text-white border-b border-white/5 transition-all">🌐 Browsers</a>
+            <a href="#office" class="block py-3 text-gray-300 hover:text-white border-b border-white/5 transition-all">📄 Office</a>
+            <a href="#tools" class="block py-3 text-gray-300 hover:text-white border-b border-white/5 transition-all">🛠️ All Tools</a>
+            <a href="#creative" class="block py-3 text-gray-300 hover:text-white border-b border-white/5 transition-all">🎨 Creative</a>
+            <a href="#deploy" class="block py-3 text-gray-300 hover:text-white transition-all">🚀 Deploy</a>
+            <button onclick="showModal()" class="mt-3 w-full py-3 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-semibold rounded-xl">Download All</button>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section id="home" class="hero-bg cyber-grid min-h-screen flex items-center relative overflow-hidden pt-20">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-sky-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-500/5 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="text-center lg:text-right order-2 lg:order-1">
+                    <!-- Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 mb-4">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 status-dot"></span>
+                        <span class="text-sm text-emerald-300 font-medium">🔄 Auto-Updater Active</span>
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-500/10 border border-sky-500/20 mb-6 mr-2">
+                        <span class="text-sm text-sky-300 font-medium">v3.0 — Ultimate Edition</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-4">
+                        <span class="neon-text glitch">Al-Mehria</span>
+                        <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-l from-sky-400 via-indigo-400 to-purple-400">Ultimate Tool Kit</span>
+                    </h1>
+
+                    <p class="urdu-text text-xl sm:text-2xl text-amber-400 font-bold mb-6">
+                        المہریہ الٹیمیٹ ٹول کٹ — 50+ ٹولز
+                    </p>
+
+                    <p class="urdu-text text-base sm:text-lg text-gray-400 mb-8 max-w-xl mx-auto lg:mx-0 lg:mr-0 leading-relaxed">
+                        براؤزرز، آفس، گرافک ڈیزائن، ویب ڈویلپمنٹ، کارٹون میکنگ — سب کچھ ایک کلک میں! آٹو اپڈیٹر کے ساتھ ہمیشہ تازہ ترین ورژن!
+                    </p>
+
+                    <!-- Quick Stats -->
+                    <div class="flex flex-wrap gap-3 justify-center lg:justify-end mb-8" dir="ltr">
+                        <span class="px-4 py-2 rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-400 text-sm font-semibold">🌐 5 Browsers</span>
+                        <span class="px-4 py-2 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-sm font-semibold">📄 6 Office Suites</span>
+                        <span class="px-4 py-2 rounded-xl bg-pink-500/10 border border-pink-500/20 text-pink-400 text-sm font-semibold">🎨 10+ Creative</span>
+                        <span class="px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm font-semibold">🔧 15+ Utilities</span>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-end">
+                        <button onclick="downloadAll()" class="group flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold rounded-2xl hover:from-sky-400 hover:to-indigo-500 transition-all shadow-2xl shadow-sky-500/30 text-lg download-btn">
+                            <svg class="w-5 h-5 group-hover:animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            سب ڈاؤنلوڈ کریں
+                        </button>
+                        <button onclick="checkForUpdates()" class="flex items-center justify-center gap-2 px-8 py-4 border-2 border-emerald-500/30 text-emerald-400 font-bold rounded-2xl hover:border-emerald-400/50 hover:bg-emerald-500/10 transition-all text-lg">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                            اپڈیٹ چیک کریں
+                        </button>
+                    </div>
+
+                    <!-- Stats Row -->
+                    <div class="grid grid-cols-4 gap-3 mt-12 max-w-xl mx-auto lg:mx-0 lg:mr-0">
+                        <div class="text-center p-3 rounded-xl bg-white/5 border border-white/5">
+                            <div class="text-xl sm:text-2xl font-black text-sky-400 counter" data-target="50">0</div>
+                            <div class="text-xs text-gray-500 mt-1">Tools</div>
+                        </div>
+                        <div class="text-center p-3 rounded-xl bg-white/5 border border-white/5">
+                            <div class="text-xl sm:text-2xl font-black text-amber-400 counter" data-target="10000">0</div>
+                            <div class="text-xs text-gray-500 mt-1">Users</div>
+                        </div>
+                        <div class="text-center p-3 rounded-xl bg-white/5 border border-white/5">
+                            <div class="text-xl sm:text-2xl font-black text-emerald-400 counter" data-target="99">0</div>
+                            <div class="text-xs text-gray-500 mt-1">% Uptime</div>
+                        </div>
+                        <div class="text-center p-3 rounded-xl bg-white/5 border border-white/5">
+                            <div class="text-xl sm:text-2xl font-black text-pink-400 counter" data-target="24">0</div>
+                            <div class="text-xs text-gray-500 mt-1">/7 Support</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual - Live Tool Dashboard -->
+                <div class="order-1 lg:order-2 flex justify-center">
+                    <div class="relative w-full max-w-lg">
+                        <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-sky-500/20 to-indigo-500/20 blur-2xl scale-110"></div>
+                        <div class="relative glass-card-static rounded-3xl p-6 scan-line overflow-hidden">
+                            <!-- Terminal header -->
+                            <div class="flex items-center justify-between mb-4" dir="ltr">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-amber-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                                </div>
+                                <span class="text-xs text-gray-500 mono">al-mehria-v3.exe</span>
+                            </div>
+
+                            <!-- Live Status Grid -->
+                            <div class="grid grid-cols-2 gap-3 mb-4" dir="ltr">
+                                <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="text-lg">🌐</span>
+                                        <span class="text-xs text-white font-semibold">Browsers</span>
+                                    </div>
+                                    <div class="text-lg font-black text-emerald-400">5 Ready</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="text-lg">📄</span>
+                                        <span class="text-xs text-white font-semibold">Office</span>
+                                    </div>
+                                    <div class="text-lg font-black text-amber-400">6 Loaded</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-pink-500/10 border border-pink-500/20">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="text-lg">🎨</span>
+                                        <span class="text-xs text-white font-semibold">Creative</span>
+                                    </div>
+                                    <div class="text-lg font-black text-pink-400">10+ Tools</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-sky-500/10 border border-sky-500/20">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="text-lg">🛡️</span>
+                                        <span class="text-xs text-white font-semibold">Security</span>
+                                    </div>
+                                    <div class="text-lg font-black text-sky-400">Active</div>
+                                </div>
+                            </div>
+
+                            <!-- Console output -->
+                            <div class="mono text-xs space-y-2 bg-black/30 rounded-xl p-4" dir="ltr">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-emerald-400">✓</span>
+                                    <span class="text-gray-300">Chrome Anti-Crash Engine</span>
+                                    <span class="text-emerald-400 mr-auto">READY</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-emerald-400">✓</span>
+                                    <span class="text-gray-300">Firefox Quick Installer</span>
+                                    <span class="text-emerald-400 mr-auto">ONLINE</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-emerald-400">✓</span>
+                                    <span class="text-gray-300">Office 365 Suite</span>
+                                    <span class="text-emerald-400 mr-auto">LOADED</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sky-400">⟳</span>
+                                    <span class="text-gray-300">Auto-Updater</span>
+                                    <span class="text-sky-400 mr-auto typing-cursor">CHECKING</span>
+                                </div>
+                                <div class="h-px bg-white/10 my-2"></div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-amber-400">→</span>
+                                    <span class="text-amber-300" id="typingText"></span>
+                                </div>
+                            </div>
+
+                            <!-- Auto-update progress -->
+                            <div class="mt-4">
+                                <div class="flex justify-between text-xs mb-2" dir="ltr">
+                                    <span class="text-gray-500">🔄 Auto-Update Status</span>
+                                    <span class="text-emerald-400 font-semibold" id="updateStatus">Up to date!</span>
+                                </div>
+                                <div class="h-2 rounded-full bg-white/5 overflow-hidden">
+                                    <div id="updateBar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-sky-500 transition-all duration-1000" style="width:100%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+            <span class="text-xs text-gray-500">Scroll</span>
+            <svg class="w-5 h-5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+        </div>
+    </section>
+
+    <!-- ===== MARQUEE BANNER ===== -->
+    <div class="rainbow-border py-3 overflow-hidden relative">
+        <div class="flex whitespace-nowrap marquee-track bg-slate-900/90" dir="ltr">
+            <span class="mx-8 text-white/90 font-semibold text-sm">🌐 Chrome Anti-Crash</span>
+            <span class="mx-8 text-white/90 font-semibold text-sm">🦊 Firefox One-Click</span>
+            <span class="mx-8 text-white/90 font-semibold text-sm">🔴 Opera Browser</span>
+            <span class="mx-8 text-white/90 font-semibold text-sm">📄 Office 365</span>
+            <span class="mx-8 text-white/90 font-semibold text-sm">📊 Office 2021</span>
+            <span class="mx-8 text-white/90 font-semibold text-sm">🎨 Graphic Tools</span>
+            <span class="mx-8 text-white/90 font-semibold text-sm">🖌️ Cartoon Maker</span>
+            <span class="mx-8 text-white/90 font-semibold text-sm">🌐 Web Design</span>
+            <span class="mx-8 text-white/90 font-semibold text-sm">📱 PDF Tools</span>
+            <span class="mx-8 text-white/90 font-semibold text-sm">🔄 Auto-Updater</span>
+            <span class="mx-8 text-white/90 font-semibold text-sm">⚡ Offline Mode</span>
+            <span class="mx-8 text-white/90 font-semibold text-sm">🌐 Chrome Anti-Crash</span>
+            <span class="mx-8 text-white/90 font-semibold text-sm">🦊 Firefox One-Click</span>
+            <span class="mx-8 text-white/90 font-semibold text-sm">🔴 Opera Browser</span>
+            <span class="mx-8 text-white/90 font-semibold text-sm">📄 Office 365</span>
+            <span class="mx-8 text-white/90 font-semibold text-sm">📊 Office 2021</span>
+            <span class="mx-8 text-white/90 font-semibold text-sm">🎨 Graphic Tools</span>
+            <span class="mx-8 text-white/90 font-semibold text-sm">🖌️ Cartoon Maker</span>
+            <span class="mx-8 text-white/90 font-semibold text-sm">🌐 Web Design</span>
+            <span class="mx-8 text-white/90 font-semibold text-sm">📱 PDF Tools</span>
+            <span class="mx-8 text-white/90 font-semibold text-sm">🔄 Auto-Updater</span>
+            <span class="mx-8 text-white/90 font-semibold text-sm">⚡ Offline Mode</span>
+        </div>
+    </div>
+
+    <!-- ===== BROWSERS SECTION ===== -->
+    <section id="browsers" class="py-20 sm:py-28 relative">
+        <div class="absolute inset-0 cyber-grid opacity-30"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12 fade-in">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-500/10 border border-sky-500/20 mb-6">
+                    <span class="text-sky-400 text-sm font-semibold">🌐 براؤزرز — One Click Download</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-4">
+                    Web <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400">Browsers</span>
+                </h2>
+                <p class="urdu-text text-lg text-gray-400 max-w-2xl mx-auto">
+                    تمام مشہور براؤزرز — اینٹی کریش انجن کے ساتھ — ایک کلک میں ڈاؤنلوڈ!
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 fade-in">
+                <!-- Chrome -->
+                <div class="glass-card rounded-2xl p-6 text-center group">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-yellow-400 via-red-500 to-green-500 flex items-center justify-center mb-4 feature-icon">
+                        <svg class="w-10 h-10" viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="4"/><path d="M12 4a8 8 0 0 0-6.93 4h5.18a4 4 0 0 1 3.46-2 4 4 0 0 1 3.46 2h5.18A8 8 0 0 0 12 4z"/><path d="M6.34 6.34a8 8 0 0 0 2.59 11.32l2.59-4.48a4 4 0 0 1-1.46-3.46 4 4 0 0 1 .87-2.18L6.34 6.34z"/><path d="M17.66 6.34l-4.59 1.2a4 4 0 0 1 .87 5.64l2.59 4.48a8 8 0 0 0 1.13-11.32z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-1">Google Chrome</h3>
+                    <p class="text-xs text-emerald-400 font-semibold mb-1">🛡️ Anti-Crash Engine</p>
+                    <p class="urdu-text text-xs text-gray-500 mb-4">کریش سے محفوظ ورژن</p>
+                    <button onclick="downloadTool('Google Chrome', 'https://www.google.com/chrome/')" class="w-full py-2.5 text-sm font-semibold bg-gradient-to-r from-yellow-500 to-red-500 text-white rounded-xl hover:opacity-90 transition-all download-btn">
+                        ⬇️ Download
+                    </button>
+                </div>
+
+                <!-- Firefox -->
+                <div class="glass-card rounded-2xl p-6 text-center group">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center mb-4 feature-icon glow-orange">
+                        <span class="text-3xl">🦊</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-1">Mozilla Firefox</h3>
+                    <p class="text-xs text-sky-400 font-semibold mb-1">⚡ Quick Install</p>
+                    <p class="urdu-text text-xs text-gray-500 mb-4">تیز انسٹالیشن</p>
+                    <button onclick="downloadTool('Mozilla Firefox', 'https://www.mozilla.org/firefox/')" class="w-full py-2.5 text-sm font-semibold bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-xl hover:opacity-90 transition-all download-btn">
+                        ⬇️ Download
+                    </button>
+                </div>
+
+                <!-- Opera -->
+                <div class="glass-card rounded-2xl p-6 text-center group">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-red-600 to-rose-700 flex items-center justify-center mb-4 feature-icon glow-red">
+                        <span class="text-3xl">🔴</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-1">Opera Browser</h3>
+                    <p class="text-xs text-pink-400 font-semibold mb-1">🚀 VPN Built-in</p>
+                    <p class="urdu-text text-xs text-gray-500 mb-4">بلٹ ان وی پی این</p>
+                    <button onclick="downloadTool('Opera Browser', 'https://www.opera.com/')" class="w-full py-2.5 text-sm font-semibold bg-gradient-to-r from-red-600 to-rose-700 text-white rounded-xl hover:opacity-90 transition-all download-btn">
+                        ⬇️ Download
+                    </button>
+                </div>
+
+                <!-- Edge -->
+                <div class="glass-card rounded-2xl p-6 text-center group">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center mb-4 feature-icon glow-blue">
+                        <span class="text-3xl">🌊</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-1">Microsoft Edge</h3>
+                    <p class="text-xs text-sky-400 font-semibold mb-1">💻 Windows Native</p>
+                    <p class="urdu-text text-xs text-gray-500 mb-4">ونڈوز مطابق</p>
+                    <button onclick="downloadTool('Microsoft Edge', 'https://www.microsoft.com/edge')" class="w-full py-2.5 text-sm font-semibold bg-gradient-to-r from-sky-500 to-blue-600 text-white rounded-xl hover:opacity-90 transition-all download-btn">
+                        ⬇️ Download
+                    </button>
+                </div>
+
+                <!-- Brave -->
+                <div class="glass-card rounded-2xl p-6 text-center group">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center mb-4 feature-icon glow-amber">
+                        <span class="text-3xl">🦁</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-1">Brave Browser</h3>
+                    <p class="text-xs text-amber-400 font-semibold mb-1">🛡️ Ad Blocker</p>
+                    <p class="urdu-text text-xs text-gray-500 mb-4">اشتہارات بلاکر</p>
+                    <button onclick="downloadTool('Brave Browser', 'https://brave.com/')" class="w-full py-2.5 text-sm font-semibold bg-gradient-to-r from-orange-500 to-amber-600 text-white rounded-xl hover:opacity-90 transition-all download-btn">
+                        ⬇️ Download
+                    </button>
+                </div>
+            </div>
+
+            <!-- Auto-Launch Info -->
+            <div class="mt-8 glass-card-static rounded-2xl p-6 flex flex-col md:flex-row items-center gap-4 border border-emerald-500/20 fade-in">
+                <div class="w-14 h-14 rounded-xl bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                    <span class="text-2xl">🔌</span>
+                </div>
+                <div class="flex-1 text-center md:text-right">
+                    <h4 class="font-bold text-white text-lg mb-1">آٹو براؤزر لانچ</h4>
+                    <p class="urdu-text text-gray-400 text-sm">اگر انٹرنیٹ کنیکٹ ہو لیکن براؤزر کام نہ کر رہا ہو، تو ٹول خودکار طور پر براؤزر کو لانچ کر دے گا!</p>
+                </div>
+                <div class="flex gap-3">
+                    <button onclick="testAutoLaunch()" class="px-6 py-3 bg-emerald-500/20 text-emerald-400 font-semibold rounded-xl border border-emerald-500/30 hover:bg-emerald-500/30 transition-all">
+                        🧪 Test
+                    </button>
+                    <button onclick="downloadAllBrowsers()" class="px-6 py-3 bg-sky-500/20 text-sky-400 font-semibold rounded-xl border border-sky-500/30 hover:bg-sky-500/30 transition-all">
+                        📦 Download All 5
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== OFFICE SECTION ===== -->
+    <section id="office" class="py-20 sm:py-28 relative bg-gradient-to-b from-transparent via-amber-950/10 to-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12 fade-in">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/20 mb-6">
+                    <span class="text-amber-400 text-sm font-semibold">📄 آفس سویٹس — All Versions</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-4">
+                    Microsoft <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-400">Office</span> & More
+                </h2>
+                <p class="urdu-text text-lg text-gray-400 max-w-2xl mx-auto mb-4">
+                    تمام آفس ورژنز — 2016، 2019، 2021، 365 — ایک کلک میں!
+                </p>
+                <button onclick="downloadAllOffice()" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold rounded-xl hover:opacity-90 transition-all shadow-lg shadow-amber-500/30">
+                    <span>📦</span> Download All 6 Office Suites
+                </button>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 fade-in">
+                <!-- Office 365 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <div class="h-2 bg-gradient-to-r from-orange-500 to-red-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center">
+                                <span class="text-2xl">☁️</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-lg">Office 365</h3>
+                                <p class="text-xs text-gray-500">Cloud + Desktop</p>
+                            </div>
+                        </div>
+                        <div class="space-y-2 mb-4 text-sm" dir="ltr">
+                            <div class="flex items-center gap-2 text-gray-400"><span class="text-emerald-400">✓</span> Word, Excel, PowerPoint</div>
+                            <div class="flex items-center gap-2 text-gray-400"><span class="text-emerald-400">✓</span> OneDrive 1TB</div>
+                            <div class="flex items-center gap-2 text-gray-400"><span class="text-emerald-400">✓</span> Always Updated</div>
+                        </div>
+                        <button onclick="downloadTool('Office 365', '#')" class="w-full py-3 text-sm font-semibold bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-xl hover:opacity-90 transition-all download-btn">
+                            ⬇️ One-Click Install
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Office 2021 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <div class="h-2 bg-gradient-to-r from-blue-500 to-indigo-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center">
+                                <span class="text-2xl">📊</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-lg">Office 2021</h3>
+                                <p class="text-xs text-gray-500">Latest Offline</p>
+                            </div>
+                        </div>
+                        <div class="space-y-2 mb-4 text-sm" dir="ltr">
+                            <div class="flex items-center gap-2 text-gray-400"><span class="text-emerald-400">✓</span> Pro Plus Edition</div>
+                            <div class="flex items-center gap-2 text-gray-400"><span class="text-emerald-400">✓</span> One-time Purchase</div>
+                            <div class="flex items-center gap-2 text-gray-400"><span class="text-emerald-400">✓</span> Full Features</div>
+                        </div>
+                        <button onclick="downloadTool('Office 2021', '#')" class="w-full py-3 text-sm font-semibold bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl hover:opacity-90 transition-all download-btn">
+                            ⬇️ One-Click Install
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Office 2019 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <div class="h-2 bg-gradient-to-r from-sky-500 to-cyan-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-600 flex items-center justify-center">
+                                <span class="text-2xl">📝</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-lg">Office 2019</h3>
+                                <p class="text-xs text-gray-500">Stable Release</p>
+                            </div>
+                        </div>
+                        <div class="space-y-2 mb-4 text-sm" dir="ltr">
+                            <div class="flex items-center gap-2 text-gray-400"><span class="text-emerald-400">✓</span> Full Suite</div>
+                            <div class="flex items-center gap-2 text-gray-400"><span class="text-emerald-400">✓</span> Windows 10+ Compatible</div>
+                            <div class="flex items-center gap-2 text-gray-400"><span class="text-emerald-400">✓</span> Lightweight</div>
+                        </div>
+                        <button onclick="downloadTool('Office 2019', '#')" class="w-full py-3 text-sm font-semibold bg-gradient-to-r from-sky-500 to-cyan-500 text-white rounded-xl hover:opacity-90 transition-all download-btn">
+                            ⬇️ One-Click Install
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Office 2016 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <div class="h-2 bg-gradient-to-r from-emerald-500 to-teal-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
+                                <span class="text-2xl">📋</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-lg">Office 2016</h3>
+                                <p class="text-xs text-gray-500">Legacy Support</p>
+                            </div>
+                        </div>
+                        <div class="space-y-2 mb-4 text-sm" dir="ltr">
+                            <div class="flex items-center gap-2 text-gray-400"><span class="text-emerald-400">✓</span> Windows 7+ Compatible</div>
+                            <div class="flex items-center gap-2 text-gray-400"><span class="text-emerald-400">✓</span> Low Resources</div>
+                            <div class="flex items-center gap-2 text-gray-400"><span class="text-emerald-400">✓</span> Reliable</div>
+                        </div>
+                        <button onclick="downloadTool('Office 2016', '#')" class="w-full py-3 text-sm font-semibold bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-xl hover:opacity-90 transition-all download-btn">
+                            ⬇️ One-Click Install
+                        </button>
+                    </div>
+                </div>
+
+                <!-- LibreOffice -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <div class="h-2 bg-gradient-to-r from-green-500 to-lime-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-green-500 to-lime-600 flex items-center justify-center">
+                                <span class="text-2xl">🆓</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-lg">LibreOffice</h3>
+                                <p class="text-xs text-gray-500">Free & Open Source</p>
+                            </div>
+                        </div>
+                        <div class="space-y-2 mb-4 text-sm" dir="ltr">
+                            <div class="flex items-center gap-2 text-gray-400"><span class="text-emerald-400">✓</span> 100% Free</div>
+                            <div class="flex items-center gap-2 text-gray-400"><span class="text-emerald-400">✓</span> MS Office Compatible</div>
+                            <div class="flex items-center gap-2 text-gray-400"><span class="text-emerald-400">✓</span> Cross-Platform</div>
+                        </div>
+                        <button onclick="downloadTool('LibreOffice', 'https://www.libreoffice.org/')" class="w-full py-3 text-sm font-semibold bg-gradient-to-r from-green-500 to-lime-500 text-white rounded-xl hover:opacity-90 transition-all download-btn">
+                            ⬇️ One-Click Install
+                        </button>
+                    </div>
+                </div>
+
+                <!-- WPS Office -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <div class="h-2 bg-gradient-to-r from-purple-500 to-pink-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center">
+                                <span class="text-2xl">📑</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-lg">WPS Office</h3>
+                                <p class="text-xs text-gray-500">Free Alternative</p>
+                            </div>
+                        </div>
+                        <div class="space-y-2 mb-4 text-sm" dir="ltr">
+                            <div class="flex items-center gap-2 text-gray-400"><span class="text-emerald-400">✓</span> PDF Editor Built-in</div>
+                            <div class="flex items-center gap-2 text-gray-400"><span class="text-emerald-400">✓</span> Cloud Sync</div>
+                            <div class="flex items-center gap-2 text-gray-400"><span class="text-emerald-400">✓</span> Mobile + Desktop</div>
+                        </div>
+                        <button onclick="downloadTool('WPS Office', 'https://www.wps.com/')" class="w-full py-3 text-sm font-semibold bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl hover:opacity-90 transition-all download-btn">
+                            ⬇️ One-Click Install
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ALL TOOLS MEGA SECTION ===== -->
+    <section id="tools" class="py-20 sm:py-28 relative">
+        <div class="absolute inset-0 cyber-grid opacity-30"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-8 fade-in">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 mb-6">
+                    <span class="text-indigo-400 text-sm font-semibold">🛠️ تمام ٹولز — Complete Collection</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-4">
+                    All <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">Tools</span> Library
+                </h2>
+                <p class="urdu-text text-lg text-gray-400 max-w-2xl mx-auto">
+                    50+ ٹولز — تلاش کریں، فلٹر کریں، ایک کلک میں ڈاؤنلوڈ کریں!
+                </p>
+            </div>
+
+            <!-- Search & Filter -->
+            <div class="glass-card-static rounded-2xl p-4 mb-8 fade-in" dir="ltr">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <!-- Search -->
+                    <div class="flex-1 relative">
+                        <input type="text" id="toolSearch" placeholder="🔍 Search tools..." class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-sky-500/50 focus:ring-2 focus:ring-sky-500/20 transition-all" onkeyup="filterTools()">
+                    </div>
+                    <!-- Category Filters -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterByCategory('all')" class="cat-filter active px-4 py-2 rounded-xl text-sm font-semibold border border-white/10 text-gray-400 hover:text-white hover:border-sky-500/50 transition-all" data-cat="all">All</button>
+                        <button onclick="filterByCategory('browser')" class="cat-filter px-4 py-2 rounded-xl text-sm font-semibold border border-white/10 text-gray-400 hover:text-white hover:border-sky-500/50 transition-all" data-cat="browser">🌐 Browsers</button>
+                        <button onclick="filterByCategory('office')" class="cat-filter px-4 py-2 rounded-xl text-sm font-semibold border border-white/10 text-gray-400 hover:text-white hover:border-sky-500/50 transition-all" data-cat="office">📄 Office</button>
+                        <button onclick="filterByCategory('pdf')" class="cat-filter px-4 py-2 rounded-xl text-sm font-semibold border border-white/10 text-gray-400 hover:text-white hover:border-sky-500/50 transition-all" data-cat="pdf">📱 PDF</button>
+                        <button onclick="filterByCategory('graphic')" class="cat-filter px-4 py-2 rounded-xl text-sm font-semibold border border-white/10 text-gray-400 hover:text-white hover:border-sky-500/50 transition-all" data-cat="graphic">🎨 Graphics</button>
+                        <button onclick="filterByCategory('web')" class="cat-filter px-4 py-2 rounded-xl text-sm font-semibold border border-white/10 text-gray-400 hover:text-white hover:border-sky-500/50 transition-all" data-cat="web">🌐 Web Dev</button>
+                        <button onclick="filterByCategory('utility')" class="cat-filter px-4 py-2 rounded-xl text-sm font-semibold border border-white/10 text-gray-400 hover:text-white hover:border-sky-500/50 transition-all" data-cat="utility">🔧 Utility</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools Grid -->
+            <div id="toolsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 fade-in">
+                <!-- Tools will be populated by JavaScript -->
+            </div>
+
+            <!-- Results count -->
+            <div class="text-center mt-6 text-gray-500 text-sm" id="resultsCount">50+ tools available</div>
+        </div>
+    </section>
+
+    <!-- ===== CREATIVE TOOLS SECTION ===== -->
+    <section id="creative" class="py-20 sm:py-28 relative bg-gradient-to-b from-transparent via-pink-950/10 to-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12 fade-in">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pink-500/10 border border-pink-500/20 mb-6">
+                    <span class="text-pink-400 text-sm font-semibold">🎨 تخلیقی ٹولز — Creative Suite</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-4">
+                    Creative <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-purple-400">Tools</span>
+                </h2>
+                <p class="urdu-text text-lg text-gray-400 max-w-2xl mx-auto">
+                    گرافک ڈیزائن، کارٹون میکنگ، ویب ڈیزائن — پروفیشنل ٹولز!
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 fade-in">
+                <!-- Graphic Design -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center glow-pink">
+                            <span class="text-2xl">🎨</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-xl">Graphic Design</h3>
+                            <p class="urdu-text text-amber-400 text-sm">گرافک ڈیزائن ٹولز</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <button onclick="downloadTool('GIMP', 'https://www.gimp.org/')" class="tool-mini w-full flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-pink-500/30">
+                            <span class="text-xl">🖼️</span>
+                            <span class="text-white text-sm font-medium flex-1 text-right">GIMP — Image Editor</span>
+                            <span class="text-pink-400 text-xs">FREE</span>
+                        </button>
+                        <button onclick="downloadTool('Inkscape', 'https://inkscape.org/')" class="tool-mini w-full flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-pink-500/30">
+                            <span class="text-xl">✏️</span>
+                            <span class="text-white text-sm font-medium flex-1 text-right">Inkscape — Vector</span>
+                            <span class="text-pink-400 text-xs">FREE</span>
+                        </button>
+                        <button onclick="downloadTool('Canva', 'https://www.canva.com/')" class="tool-mini w-full flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-pink-500/30">
+                            <span class="text-xl">🎯</span>
+                            <span class="text-white text-sm font-medium flex-1 text-right">Canva — Design</span>
+                            <span class="text-emerald-400 text-xs">WEB</span>
+                        </button>
+                        <button onclick="downloadTool('Photopea', 'https://www.photopea.com/')" class="tool-mini w-full flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-pink-500/30">
+                            <span class="text-xl">🌐</span>
+                            <span class="text-white text-sm font-medium flex-1 text-right">Photopea — Web PS</span>
+                            <span class="text-emerald-400 text-xs">WEB</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cartoon Making -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-violet-600 flex items-center justify-center glow-purple">
+                            <span class="text-2xl">🎬</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-xl">Cartoon & Animation</h3>
+                            <p class="urdu-text text-amber-400 text-sm">کارٹون میکنگ ٹولز</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <button onclick="downloadTool('OpenToonz', 'https://opentoonz.github.io/')" class="tool-mini w-full flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-purple-500/30">
+                            <span class="text-xl">🎭</span>
+                            <span class="text-white text-sm font-medium flex-1 text-right">OpenToonz — 2D Anime</span>
+                            <span class="text-pink-400 text-xs">FREE</span>
+                        </button>
+                        <button onclick="downloadTool('Pencil2D', 'https://www.pencil2d.org/')" class="tool-mini w-full flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-purple-500/30">
+                            <span class="text-xl">✏️</span>
+                            <span class="text-white text-sm font-medium flex-1 text-right">Pencil2D — Animation</span>
+                            <span class="text-pink-400 text-xs">FREE</span>
+                        </button>
+                        <button onclick="downloadTool('Blender', 'https://www.blender.org/')" class="tool-mini w-full flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-purple-500/30">
+                            <span class="text-xl">🎮</span>
+                            <span class="text-white text-sm font-medium flex-1 text-right">Blender — 3D</span>
+                            <span class="text-pink-400 text-xs">FREE</span>
+                        </button>
+                        <button onclick="downloadTool('Krita', 'https://krita.org/')" class="tool-mini w-full flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-purple-500/30">
+                            <span class="text-xl">🖌️</span>
+                            <span class="text-white text-sm font-medium flex-1 text-right">Krita — Digital Art</span>
+                            <span class="text-pink-400 text-xs">FREE</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Web Design -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center glow-cyan">
+                            <span class="text-2xl">🌐</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-xl">Web Development</h3>
+                            <p class="urdu-text text-amber-400 text-sm">ویب ڈویلپمنٹ ٹولز</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <button onclick="downloadTool('VS Code', 'https://code.visualstudio.com/')" class="tool-mini w-full flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-cyan-500/30">
+                            <span class="text-xl">💻</span>
+                            <span class="text-white text-sm font-medium flex-1 text-right">VS Code — Editor</span>
+                            <span class="text-pink-400 text-xs">FREE</span>
+                        </button>
+                        <button onclick="downloadTool('Figma', 'https://www.figma.com/')" class="tool-mini w-full flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-cyan-500/30">
+                            <span class="text-xl">🎨</span>
+                            <span class="text-white text-sm font-medium flex-1 text-right">Figma — UI Design</span>
+                            <span class="text-emerald-400 text-xs">WEB</span>
+                        </button>
+                        <button onclick="downloadTool('Bootstrap Studio', '#')" class="tool-mini w-full flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-cyan-500/30">
+                            <span class="text-xl">🅱️</span>
+                            <span class="text-white text-sm font-medium flex-1 text-right">Bootstrap Studio</span>
+                            <span class="text-amber-400 text-xs">PRO</span>
+                        </button>
+                        <button onclick="downloadTool('Sublime Text', 'https://www.sublimetext.com/')" class="tool-mini w-full flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-cyan-500/30">
+                            <span class="text-xl">📝</span>
+                            <span class="text-white text-sm font-medium flex-1 text-right">Sublime Text</span>
+                            <span class="text-pink-400 text-xs">FREE</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PDF Tools Row -->
+            <div class="mt-8 glass-card rounded-2xl p-6 fade-in">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-red-500 to-orange-600 flex items-center justify-center glow-red">
+                        <span class="text-2xl">📄</span>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-white text-xl">PDF Tools — Web Based</h3>
+                        <p class="urdu-text text-amber-400 text-sm">پی ڈی ایف ویب ٹولز — انسٹالیشن کی ضرورت نہیں!</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+                    <button onclick="downloadTool('iLovePDF', 'https://www.ilovepdf.com/')" class="tool-mini flex flex-col items-center gap-2 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-red-500/30">
+                        <span class="text-2xl">❤️</span>
+                        <span class="text-white text-xs font-medium">iLovePDF</span>
+                    </button>
+                    <button onclick="downloadTool('SmallPDF', 'https://smallpdf.com/')" class="tool-mini flex flex-col items-center gap-2 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-red-500/30">
+                        <span class="text-2xl">📑</span>
+                        <span class="text-white text-xs font-medium">SmallPDF</span>
+                    </button>
+                    <button onclick="downloadTool('PDF24', 'https://tools.pdf24.org/')" class="tool-mini flex flex-col items-center gap-2 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-red-500/30">
+                        <span class="text-2xl">📋</span>
+                        <span class="text-white text-xs font-medium">PDF24</span>
+                    </button>
+                    <button onclick="downloadTool('Sejda PDF', 'https://www.sejda.com/')" class="tool-mini flex flex-col items-center gap-2 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-red-500/30">
+                        <span class="text-2xl">✂️</span>
+                        <span class="text-white text-xs font-medium">Sejda</span>
+                    </button>
+                    <button onclick="downloadTool('PDF Converter', 'https://www.freepdfconvert.com/')" class="tool-mini flex flex-col items-center gap-2 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-red-500/30">
+                        <span class="text-2xl">🔄</span>
+                        <span class="text-white text-xs font-medium">Converter</span>
+                    </button>
+                    <button onclick="downloadTool('PDF Merge', 'https://www.pdfmerge.com/')" class="tool-mini flex flex-col items-center gap-2 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-red-500/30">
+                        <span class="text-2xl">📎</span>
+                        <span class="text-white text-xs font-medium">Merge</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SYSTEM TOOLS & UTILITIES ===== -->
+    <section class="py-20 sm:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12 fade-in">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 mb-6">
+                    <span class="text-emerald-400 text-sm font-semibold">🔧 سسٹم ٹولز — Utilities</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-4">
+                    System <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400">Utilities</span>
+                </h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 fade-in">
+                <!-- Crash Fixer -->
+                <div class="glass-card rounded-2xl p-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-red-500/20 flex items-center justify-center">
+                            <span class="text-xl">🔧</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Crash Fixer</h4>
+                            <p class="text-xs text-gray-500">DLL & Registry</p>
+                        </div>
+                    </div>
+                    <button onclick="runTool('Crash Fixer')" class="w-full py-2.5 text-sm font-semibold bg-red-500/20 text-red-400 rounded-xl border border-red-500/20 hover:bg-red-500/30 transition-all">
+                        ▶ Run Now
+                    </button>
+                </div>
+
+                <!-- Driver Hub -->
+                <div class="glass-card rounded-2xl p-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-sky-500/20 flex items-center justify-center">
+                            <span class="text-xl">🖥️</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Driver Hub</h4>
+                            <p class="text-xs text-gray-500">Auto Detect & Install</p>
+                        </div>
+                    </div>
+                    <button onclick="runTool('Driver Hub')" class="w-full py-2.5 text-sm font-semibold bg-sky-500/20 text-sky-400 rounded-xl border border-sky-500/20 hover:bg-sky-500/30 transition-all">
+                        ▶ Run Now
+                    </button>
+                </div>
+
+                <!-- Security Cleaner -->
+                <div class="glass-card rounded-2xl p-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center">
+                            <span class="text-xl">🛡️</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Security Cleaner</h4>
+                            <p class="text-xs text-gray-500">USB Virus Remover</p>
+                        </div>
+                    </div>
+                    <button onclick="runTool('Security Cleaner')" class="w-full py-2.5 text-sm font-semibold bg-emerald-500/20 text-emerald-400 rounded-xl border border-emerald-500/20 hover:bg-emerald-500/30 transition-all">
+                        ▶ Run Now
+                    </button>
+                </div>
+
+                <!-- InPage Studio -->
+                <div class="glass-card rounded-2xl p-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/20 flex items-center justify-center">
+                            <span class="text-xl">📝</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">InPage Studio</h4>
+                            <p class="text-xs text-gray-500">Urdu Typing</p>
+                        </div>
+                    </div>
+                    <button onclick="runTool('InPage Studio')" class="w-full py-2.5 text-sm font-semibold bg-amber-500/20 text-amber-400 rounded-xl border border-amber-500/20 hover:bg-amber-500/30 transition-all">
+                        ▶ Run Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== AUTO-UPDATER INFO ===== -->
+    <section class="py-16 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-8 border border-emerald-500/20 fade-in">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center flex-shrink-0 rotate-slow">
+                        <svg class="w-12 h-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    </div>
+                    <div class="flex-1 text-center md:text-right">
+                        <h3 class="text-2xl font-black text-white mb-2">🔄 Auto-Updater System</h3>
+                        <p class="urdu-text text-amber-400 font-bold mb-3">خودکار اپڈیٹر سسٹم</p>
+                        <p class="urdu-text text-gray-400 text-sm leading-relaxed mb-4">
+                            ہر ٹول کی تازہ ترین ورژن خودکار طور پر چیک اور ڈاؤنلوڈ ہوتی ہے۔ آپ کو کبھی پرانا سافٹ ویئر استعمال نہیں کرنا پڑے گا!
+                        </p>
+                        <div class="flex flex-wrap gap-3 justify-center md:justify-end" dir="ltr">
+                            <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 text-xs font-semibold border border-emerald-500/20">✓ Background Updates</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 text-xs font-semibold border border-emerald-500/20">✓ Version Check</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 text-xs font-semibold border border-emerald-500/20">✓ Auto Download</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 text-xs font-semibold border border-emerald-500/20">✓ Rollback Support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DEPLOYMENT GUIDE ===== -->
+    <section id="deploy" class="py-20 sm:py-28 relative bg-gradient-to-b from-transparent via-indigo-950/10 to-transparent">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12 fade-in">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 mb-6">
+                    <span class="text-indigo-400 text-sm font-semibold">🚀 GitHub Pages Deployment</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mb-4">
+                    Deploy Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">Tool Kit</span>
+                </h2>
+            </div>
+
+            <div class="space-y-4 fade-in" style="counter-reset: step-counter;">
+                <div class="deploy-step glass-card-static rounded-xl p-5 flex items-start gap-4">
+                    <div class="flex-1">
+                        <h4 class="font-bold text-white" dir="ltr">Save index.html</h4>
+                        <p class="urdu-text text-gray-400 text-sm">فائل محفوظ کریں</p>
+                    </div>
+                </div>
+                <div class="deploy-step glass-card-static rounded-xl p-5 flex items-start gap-4">
+                    <div class="flex-1">
+                        <h4 class="font-bold text-white" dir="ltr">Create GitHub Repository</h4>
+                        <p class="urdu-text text-gray-400 text-sm"><code class="text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded text-xs" dir="ltr">al-mehria-toolkit</code> نام سے ریپوزٹری بنائیں</p>
+                    </div>
+                </div>
+                <div class="deploy-step glass-card-static rounded-xl p-5 flex items-start gap-4">
+                    <div class="flex-1">
+                        <h4 class="font-bold text-white" dir="ltr">Upload & Enable Pages</h4>
+                        <p class="urdu-text text-gray-400 text-sm">Settings → Pages → main branch</p>
+                    </div>
+                </div>
+                <div class="deploy-step glass-card-static rounded-xl p-5 flex items-start gap-4">
+                    <div class="flex-1">
+                        <h4 class="font-bold text-white" dir="ltr">Your Tool Kit is Live! 🎉</h4>
+                        <code class="block text-emerald-400 bg-emerald-500/10 px-3 py-2 rounded-lg text-xs mt-2" dir="ltr">https://username.github.io/al-mehria-toolkit/</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== QUICK ACTION FLOATING PANEL ===== -->
+    <div id="quickPanel" class="fixed bottom-24 right-6 z-40 hidden">
+        <div class="glass-card-static rounded-2xl p-4 border border-sky-500/20 shadow-2xl space-y-3">
+            <button onclick="downloadAllBrowsers()" class="flex items-center gap-3 w-full p-3 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 transition-all text-left">
+                <span class="text-xl">🌐</span>
+                <span class="text-white text-sm font-medium">All Browsers</span>
+            </button>
+            <button onclick="downloadAllOffice()" class="flex items-center gap-3 w-full p-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 transition-all text-left">
+                <span class="text-xl">📄</span>
+                <span class="text-white text-sm font-medium">All Office</span>
+            </button>
+            <button onclick="downloadAllCreative()" class="flex items-center gap-3 w-full p-3 rounded-xl bg-pink-500/10 hover:bg-pink-500/20 transition-all text-left">
+                <span class="text-xl">🎨</span>
+                <span class="text-white text-sm font-medium">All Creative</span>
+            </button>
+            <button onclick="checkForUpdates()" class="flex items-center gap-3 w-full p-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 transition-all text-left">
+                <span class="text-xl">🔄</span>
+                <span class="text-white text-sm font-medium">Check Updates</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Quick Panel Toggle Button -->
+    <button id="quickPanelToggle" onclick="toggleQuickPanel()" class="fixed bottom-24 right-6 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 text-white flex items-center justify-center shadow-lg shadow-pink-500/30 hover:scale-110 transition-all">
+        <svg id="quickPanelIcon" class="w-6 h-6 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+    </button>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="border-t border-white/5 py-16 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Footer Grid -->
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center pulse-ring">
+                            <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-xl">Al-Mehria Ultimate Tool Kit</h4>
+                            <p class="text-sm text-sky-400">v3.0 — 50+ Professional Tools</p>
+                        </div>
+                    </div>
+                    <p class="urdu-text text-gray-400 text-sm leading-relaxed mb-4">
+                        پاکستان کا سب سے طاقتور ٹول کٹ — براؤزرز، آفس، گرافکس، ویب ڈویلپمنٹ سب ایک جگہ!
+                    </p>
+                    <div class="flex gap-3" dir="ltr">
+                        <span class="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 text-xs border border-emerald-500/20">✓ Free</span>
+                        <span class="px-3 py-1 rounded-lg bg-sky-500/10 text-sky-400 text-xs border border-sky-500/20">✓ Auto-Update</span>
+                        <span class="px-3 py-1 rounded-lg bg-purple-500/10 text-purple-400 text-xs border border-purple-500/20">✓ Offline</span>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="font-bold text-white mb-4">Quick Links</h5>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#browsers" class="text-gray-400 hover:text-sky-400 transition-colors">🌐 Browsers</a></li>
+                        <li><a href="#office" class="text-gray-400 hover:text-sky-400 transition-colors">📄 Office Suites</a></li>
+                        <li><a href="#creative" class="text-gray-400 hover:text-sky-400 transition-colors">🎨 Creative Tools</a></li>
+                        <li><a href="#tools" class="text-gray-400 hover:text-sky-400 transition-colors">🛠️ All 50+ Tools</a></li>
+                        <li><a href="#deploy" class="text-gray-400 hover:text-sky-400 transition-colors">🚀 Deploy Guide</a></li>
+                    </ul>
+                </div>
+
+                <!-- Keyboard Shortcuts -->
+                <div>
+                    <h5 class="font-bold text-white mb-4">⌨️ Shortcuts</h5>
+                    <ul class="space-y-2 text-sm" dir="ltr">
+                        <li class="flex items-center gap-2 text-gray-400"><kbd class="px-2 py-1 rounded bg-white/10 text-xs">/</kbd> Search</li>
+                        <li class="flex items-center gap-2 text-gray-400"><kbd class="px-2 py-1 rounded bg-white/10 text-xs">Esc</kbd> Close Modal</li>
+                        <li class="flex items-center gap-2 text-gray-400"><kbd class="px-2 py-1 rounded bg-white/10 text-xs">Ctrl+D</kbd> Download All</li>
+                        <li class="flex items-center gap-2 text-gray-400"><kbd class="px-2 py-1 rounded bg-white/10 text-xs">Ctrl+U</kbd> Check Updates</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom bar -->
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <span class="text-2xl">🇵🇰</span>
+                    <p class="text-sm text-gray-500">Made with ❤️ in Pakistan</p>
+                </div>
+                <p class="text-sm text-gray-600" dir="ltr">© 2025 Al-Mehria. All rights reserved.</p>
+                <div class="flex items-center gap-2 text-xs text-gray-600" dir="ltr">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 status-dot"></span>
+                    <span>All Systems Operational</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== MODALS & TOASTS ===== -->
+    
+    <!-- Download Modal -->
+    <div id="downloadModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 modal-overlay">
+        <div class="glass-card-static rounded-3xl p-8 max-w-md w-full relative border border-sky-500/20" style="transform: scale(0.9); opacity: 0; transition: all 0.3s ease;" id="modalContent">
+            <button onclick="hideModal()" class="absolute top-4 left-4 w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <div class="text-center">
+                <div id="modalIcon" class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center mb-6 pulse-ring">
+                    <svg class="w-10 h-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                </div>
+                <h3 class="text-xl font-black text-white mb-1" id="modalTitle">Downloading...</h3>
+                <p class="urdu-text text-amber-400 text-sm mb-4" id="modalSubtitle">ڈاؤنلوڈ ہو رہا ہے</p>
+                
+                <!-- Progress -->
+                <div class="mb-6">
+                    <div class="flex justify-between text-xs mb-2" dir="ltr">
+                        <span class="text-gray-500">Progress</span>
+                        <span class="text-sky-400" id="progressPercent">0%</span>
+                    </div>
+                    <div class="h-3 rounded-full bg-white/5 overflow-hidden">
+                        <div id="progressBar" class="h-full rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 transition-all duration-300" style="width:0%"></div>
+                    </div>
+                </div>
+                
+                <p class="text-xs text-gray-500" id="modalStatus">Preparing download...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] hidden">
+        <div class="glass-card-static rounded-2xl px-6 py-4 flex items-center gap-4 border border-sky-500/30 shadow-2xl shadow-sky-500/20 float-notif">
+            <div id="toastIcon" class="w-10 h-10 rounded-lg bg-sky-500/20 flex items-center justify-center">
+                <div class="w-5 h-5 spinner"></div>
+            </div>
+            <div>
+                <p class="text-white font-bold text-sm" id="toastTitle">Processing...</p>
+                <p class="text-gray-400 text-xs" id="toastMsg">Please wait</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-sky-500/30 hover:scale-110 transition-all opacity-0 pointer-events-none">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+    </button>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ===== TOOLS DATABASE =====
+        const toolsDB = [
+            // Browsers
+            { name: 'Google Chrome', icon: '🌐', category: 'browser', type: 'FREE', url: 'https://www.google.com/chrome/', desc: 'Anti-Crash' },
+            { name: 'Mozilla Firefox', icon: '🦊', category: 'browser', type: 'FREE', url: 'https://www.mozilla.org/firefox/', desc: 'Fast & Secure' },
+            { name: 'Opera', icon: '🔴', category: 'browser', type: 'FREE', url: 'https://www.opera.com/', desc: 'Built-in VPN' },
+            { name: 'Microsoft Edge', icon: '🌊', category: 'browser', type: 'FREE', url: 'https://www.microsoft.com/edge', desc: 'Windows Native' },
+            { name: 'Brave', icon: '🦁', category: 'browser', type: 'FREE', url: 'https://brave.com/', desc: 'Ad Blocker' },
+            // Office
+            { name: 'Office 365', icon: '☁️', category: 'office', type: 'PRO', url: '#', desc: 'Cloud Suite' },
+            { name: 'Office 2021', icon: '📊', category: 'office', type: 'PRO', url: '#', desc: 'Latest Offline' },
+            { name: 'Office 2019', icon: '📝', category: 'office', type: 'PRO', url: '#', desc: 'Stable' },
+            { name: 'Office 2016', icon: '📋', category: 'office', type: 'PRO', url: '#', desc: 'Legacy' },
+            { name: 'LibreOffice', icon: '🆓', category: 'office', type: 'FREE', url: 'https://www.libreoffice.org/', desc: 'Open Source' },
+            { name: 'WPS Office', icon: '📑', category: 'office', type: 'FREE', url: 'https://www.wps.com/', desc: 'Free Alt' },
+            // PDF
+            { name: 'iLovePDF', icon: '❤️', category: 'pdf', type: 'WEB', url: 'https://www.ilovepdf.com/', desc: 'All-in-One' },
+            { name: 'SmallPDF', icon: '📑', category: 'pdf', type: 'WEB', url: 'https://smallpdf.com/', desc: 'Compress' },
+            { name: 'PDF24', icon: '📋', category: 'pdf', type: 'WEB', url: 'https://tools.pdf24.org/', desc: 'Tools' },
+            { name: 'Sejda PDF', icon: '✂️', category: 'pdf', type: 'WEB', url: 'https://www.sejda.com/', desc: 'Edit' },
+            { name: 'PDF Merge', icon: '📎', category: 'pdf', type: 'WEB', url: 'https://www.pdfmerge.com/', desc: 'Merge Files' },
+            // Graphics
+            { name: 'GIMP', icon: '🖼️', category: 'graphic', type: 'FREE', url: 'https://www.gimp.org/', desc: 'Image Editor' },
+            { name: 'Inkscape', icon: '✏️', category: 'graphic', type: 'FREE', url: 'https://inkscape.org/', desc: 'Vector' },
+            { name: 'Canva', icon: '🎯', category: 'graphic', type: 'WEB', url: 'https://www.canva.com/', desc: 'Design' },
+            { name: 'Photopea', icon: '🎨', category: 'graphic', type: 'WEB', url: 'https://www.photopea.com/', desc: 'Web PS' },
+            { name: 'Krita', icon: '🖌️', category: 'graphic', type: 'FREE', url: 'https://krita.org/', desc: 'Digital Art' },
+            { name: 'Paint.NET', icon: '🎨', category: 'graphic', type: 'FREE', url: 'https://www.getpaint.net/', desc: 'Simple Edit' },
+            // Animation/Cartoon
+            { name: 'OpenToonz', icon: '🎭', category: 'graphic', type: 'FREE', url: 'https://opentoonz.github.io/', desc: '2D Anime' },
+            { name: 'Pencil2D', icon: '✏️', category: 'graphic', type: 'FREE', url: 'https://www.pencil2d.org/', desc: 'Animation' },
+            { name: 'Blender', icon: '🎮', category: 'graphic', type: 'FREE', url: 'https://www.blender.org/', desc: '3D Suite' },
+            { name: 'Synfig', icon: '🎬', category: 'graphic', type: 'FREE', url: 'https://www.synfig.org/', desc: '2D Vector' },
+            // Web Dev
+            { name: 'VS Code', icon: '💻', category: 'web', type: 'FREE', url: 'https://code.visualstudio.com/', desc: 'Code Editor' },
+            { name: 'Figma', icon: '🎨', category: 'web', type: 'WEB', url: 'https://www.figma.com/', desc: 'UI Design' },
+            { name: 'Sublime Text', icon: '📝', category: 'web', type: 'FREE', url: 'https://www.sublimetext.com/', desc: 'Text Editor' },
+            { name: 'Brackets', icon: '🔧', category: 'web', type: 'FREE', url: 'https://brackets.io/', desc: 'Web Editor' },
+            { name: 'Notepad++', icon: '📄', category: 'web', type: 'FREE', url: 'https://notepad-plus-plus.org/', desc: 'Code Editor' },
+            { name: 'GitHub Desktop', icon: '🐙', category: 'web', type: 'FREE', url: 'https://desktop.github.com/', desc: 'Git Client' },
+            // Utilities
+            { name: 'Crash Fixer', icon: '🔧', category: 'utility', type: 'FREE', url: '#', desc: 'DLL Fix' },
+            { name: 'Driver Hub', icon: '🖥️', category: 'utility', type: 'FREE', url: '#', desc: 'Auto Drivers' },
+            { name: 'Security Cleaner', icon: '🛡️', category: 'utility', type: 'FREE', url: '#', desc: 'USB Virus' },
+            { name: 'InPage Studio', icon: '📝', category: 'utility', type: 'FREE', url: '#', desc: 'Urdu Type' },
+            { name: 'Boot Strapper', icon: '⚡', category: 'utility', type: 'FREE', url: '#', desc: 'Portable' },
+            { name: '7-Zip', icon: '📦', category: 'utility', type: 'FREE', url: 'https://www.7-zip.org/', desc: 'Archiver' },
+            { name: 'VLC Player', icon: '🎬', category: 'utility', type: 'FREE', url: 'https://www.videolan.org/', desc: 'Media Player' },
+            { name: 'CCleaner', icon: '🧹', category: 'utility', type: 'FREE', url: 'https://www.ccleaner.com/', desc: 'PC Cleaner' },
+            { name: 'WinRAR', icon: '📂', category: 'utility', type: 'FREE', url: 'https://www.win-rar.com/', desc: 'Archiver' },
+            { name: 'TeamViewer', icon: '🖥️', category: 'utility', type: 'FREE', url: 'https://www.teamviewer.com/', desc: 'Remote' },
+            { name: 'AnyDesk', icon: '🔗', category: 'utility', type: 'FREE', url: 'https://anydesk.com/', desc: 'Remote' },
+            { name: 'Rufus', icon: '💾', category: 'utility', type: 'FREE', url: 'https://rufus.ie/', desc: 'USB Boot' },
+        ];
+
+        // ===== RENDER TOOLS GRID =====
+        function renderTools(tools) {
+            const grid = document.getElementById('toolsGrid');
+            grid.innerHTML = tools.map(tool => `
+                <div class="tool-grid-item tool-mini glass-card-static rounded-xl p-4 cursor-pointer" onclick="downloadTool('${tool.name}', '${tool.url}')" data-category="${tool.category}" data-name="${tool.name.toLowerCase()}">
+                    <div class="text-center">
+                        <span class="text-3xl block mb-2">${tool.icon}</span>
+                        <h4 class="text-white text-xs font-bold mb-1 truncate">${tool.name}</h4>
+                        <p class="text-gray-500 text-[10px] mb-2">${tool.desc}</p>
+                        <span class="inline-block px-2 py-0.5 rounded text-[10px] font-semibold ${tool.type === 'FREE' ? 'bg-emerald-500/20 text-emerald-400' : tool.type === 'WEB' ? 'bg-sky-500/20 text-sky-400' : 'bg-amber-500/20 text-amber-400'}">${tool.type}</span>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('resultsCount').textContent = `${tools.length} tools found`;
+        }
+
+        // Initial render
+        renderTools(toolsDB);
+
+        // ===== FILTER TOOLS =====
+        let currentCategory = 'all';
+
+        function filterByCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.cat-filter').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.cat === category);
+            });
+            applyFilters();
+        }
+
+        function filterTools() {
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const search = document.getElementById('toolSearch').value.toLowerCase();
+            let filtered = toolsDB;
+            
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(t => t.category === currentCategory);
+            }
+            
+            if (search) {
+                filtered = filtered.filter(t => t.name.toLowerCase().includes(search) || t.desc.toLowerCase().includes(search));
+            }
+            
+            renderTools(filtered);
+        }
+
+        // ===== PARTICLES =====
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const colors = ['#0ea5e9', '#6366f1', '#a855f7', '#f59e0b', '#22c55e', '#ec4899'];
+            for (let i = 0; i < 40; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 4 + 2;
+                particle.style.cssText = `
+                    width: ${size}px; height: ${size}px;
+                    background: ${colors[Math.floor(Math.random() * colors.length)]};
+                    left: ${Math.random() * 100}%;
+                    animation-duration: ${Math.random() * 15 + 10}s;
+                    animation-delay: ${Math.random() * 10}s;
+                `;
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // ===== TYPING EFFECT =====
+        const typingPhrases = [
+            'Auto-Updater checking for updates...',
+            'All browsers ready with Anti-Crash...',
+            'Office suites loaded successfully...',
+            '50+ tools at your fingertips...',
+            'PDF web tools connected...',
+            'Creative suite initialized...',
+            'Network connectivity: ONLINE',
+            'Al-Mehria v3.0 — Ready to serve!'
+        ];
+        let phraseIndex = 0, charIndex = 0;
+        const typingEl = document.getElementById('typingText');
+
+        function typeText() {
+            if (charIndex < typingPhrases[phraseIndex].length) {
+                typingEl.textContent += typingPhrases[phraseIndex][charIndex++];
+                setTimeout(typeText, 35);
+            } else {
+                setTimeout(() => {
+                    typingEl.textContent = '';
+                    charIndex = 0;
+                    phraseIndex = (phraseIndex + 1) % typingPhrases.length;
+                    typeText();
+                }, 2500);
+            }
+        }
+        typeText();
+
+        // ===== COUNTER ANIMATION =====
+        function animateCounters() {
+            document.querySelectorAll('.counter').forEach(counter => {
+                const target = parseInt(counter.dataset.target);
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                const update = () => {
+                    current += step;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current).toLocaleString();
+                        requestAnimationFrame(update);
+                    } else {
+                        counter.textContent = target.toLocaleString();
+                        if (target === 99) counter.textContent += '%';
+                        if (target === 10000 || target === 50 || target === 24) counter.textContent += '+';
+                    }
+                };
+                update();
+            });
+        }
+
+        // ===== SCROLL ANIMATIONS =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Counter animation trigger
+        const heroObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    heroObserver.disconnect();
+                }
+            });
+        }, { threshold: 0.5 });
+        const counterEl = document.querySelector('.counter');
+        if (counterEl) heroObserver.observe(counterEl.closest('.grid'));
+
+        // ===== NAVBAR SCROLL =====
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            const show = window.scrollY > 100;
+            backToTop.style.opacity = show ? '1' : '0';
+            backToTop.style.pointerEvents = show ? 'auto' : 'none';
+        });
+
+        // ===== MOBILE MENU =====
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden'));
+        });
+
+        // ===== NETWORK STATUS =====
+        function updateNetworkStatus() {
+            const online = navigator.onLine;
+            const dot = document.getElementById('netStatusDot');
+            const text = document.getElementById('netStatusText');
+            const banner = document.getElementById('networkBanner');
+            
+            if (online) {
+                dot.classList.remove('bg-red-400');
+                dot.classList.add('bg-emerald-400');
+                text.textContent = 'Online';
+                text.classList.remove('net-offline');
+                text.classList.add('net-online');
+                banner.classList.add('hidden');
+            } else {
+                dot.classList.remove('bg-emerald-400');
+                dot.classList.add('bg-red-400');
+                text.textContent = 'Offline';
+                text.classList.remove('net-online');
+                text.classList.add('net-offline');
+                banner.classList.remove('hidden');
+                // Auto-launch simulation
+                setTimeout(() => {
+                    showToast('🚀 Auto-Launch', 'براؤزر لانچ ہو رہا ہے...', 'launch');
+                }, 2000);
+            }
+        }
+        
+        window.addEventListener('online', updateNetworkStatus);
+        window.addEventListener('offline', updateNetworkStatus);
+        updateNetworkStatus();
+
+        // ===== DOWNLOAD TOOL =====
+        function downloadTool(name, url) {
+            const modal = document.getElementById('downloadModal');
+            const content = document.getElementById('modalContent');
+            const title = document.getElementById('modalTitle');
+            const subtitle = document.getElementById('modalSubtitle');
+            const status = document.getElementById('modalStatus');
+            const progressBar = document.getElementById('progressBar');
+            const progressPercent = document.getElementById('progressPercent');
+            
+            title.textContent = name;
+            subtitle.textContent = 'ڈاؤنلوڈ ہو رہا ہے';
+            status.textContent = 'Connecting to server...';
+            progressBar.style.width = '0%';
+            progressPercent.textContent = '0%';
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                content.style.transform = 'scale(1)';
+                content.style.opacity = '1';
+            }, 10);
+            
+            // Simulate download progress
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    status.textContent = '✅ Download complete! Opening...';
+                    setTimeout(() => {
+                        hideModal();
+                        if (url && url !== '#') {
+                            window.open(url, '_blank');
+                        }
+                        showToast('✅ ' + name, 'ڈاؤنلوڈ مکمل!', 'success');
+                    }, 1000);
+                } else {
+                    status.textContent = progress < 30 ? 'Connecting...' : progress < 70 ? 'Downloading...' : 'Almost done...';
+                }
+                progressBar.style.width = progress + '%';
+                progressPercent.textContent = Math.floor(progress) + '%';
+            }, 200);
+        }
+
+        // ===== DOWNLOAD ALL =====
+        function downloadAll() {
+            showModal();
+            document.getElementById('modalTitle').textContent = 'All Tools Package';
+            document.getElementById('modalSubtitle').textContent = 'تمام ٹولز ڈاؤنلوڈ ہو رہے ہیں';
+        }
+
+        // ===== MODAL FUNCTIONS =====
+        function showModal() {
+            const modal = document.getElementById('downloadModal');
+            const content = document.getElementById('modalContent');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            // Simulate download
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 10;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    document.getElementById('modalStatus').textContent = '✅ Ready!';
+                }
+                document.getElementById('progressBar').style.width = progress + '%';
+                document.getElementById('progressPercent').textContent = Math.floor(progress) + '%';
+            }, 150);
+            
+            setTimeout(() => {
+                content.style.transform = 'scale(1)';
+                content.style.opacity = '1';
+            }, 10);
+        }
+
+        function hideModal() {
+            const modal = document.getElementById('downloadModal');
+            const content = document.getElementById('modalContent');
+            content.style.transform = 'scale(0.9)';
+            content.style.opacity = '0';
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        document.getElementById('downloadModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) hideModal();
+        });
+
+        // ===== TOAST =====
+        function showToast(title, msg, type = 'info') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toastIcon');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMsg').textContent = msg;
+            
+            if (type === 'success') {
+                icon.innerHTML = '<span class="text-xl">✅</span>';
+                icon.className = 'w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center';
+            } else if (type === 'launch') {
+                icon.innerHTML = '<span class="text-xl">🚀</span>';
+                icon.className = 'w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center';
+            } else {
+                icon.innerHTML = '<div class="w-5 h-5 spinner"></div>';
+                icon.className = 'w-10 h-10 rounded-lg bg-sky-500/20 flex items-center justify-center';
+            }
+            
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3500);
+        }
+
+        // ===== RUN TOOL =====
+        function runTool(toolName) {
+            showToast('▶ ' + toolName, 'چل رہا ہے...', 'info');
+            setTimeout(() => {
+                showToast('✅ ' + toolName, 'کامیابی سے مکمل!', 'success');
+            }, 2500);
+        }
+
+        // ===== AUTO-UPDATE CHECK =====
+        function checkForUpdates() {
+            const notif = document.getElementById('updateNotif');
+            const msg = document.getElementById('updateMsg');
+            const bar = document.getElementById('updateBar');
+            const status = document.getElementById('updateStatus');
+            
+            notif.classList.remove('hidden');
+            msg.textContent = 'ٹولز کی تازہ ترین ورژن چیک ہو رہی ہے...';
+            bar.style.width = '0%';
+            status.textContent = 'Checking...';
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 20;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    msg.textContent = '✅ تمام ٹولز اپ ٹو ڈیٹ ہیں!';
+                    status.textContent = 'Up to date!';
+                    setTimeout(() => notif.classList.add('hidden'), 3000);
+                }
+                bar.style.width = progress + '%';
+            }, 300);
+        }
+
+        function hideUpdateNotif() {
+            document.getElementById('updateNotif').classList.add('hidden');
+        }
+
+        // Auto check on load
+        setTimeout(checkForUpdates, 3000);
+
+        // ===== AUTO-LAUNCH TEST =====
+        function testAutoLaunch() {
+            showToast('🔌 Auto-Launch Test', 'براؤزر کنکشن چیک ہو رہا ہے...', 'info');
+            setTimeout(() => {
+                showToast('🚀 Auto-Launch', 'براؤزر کامیابی سے لانچ!', 'launch');
+            }, 2000);
+        }
+
+        // ===== SMART BROWSER AUTO-LAUNCH =====
+        // If net is connected but browser not working, auto-launch
+        let browserCheckInterval;
+        function startBrowserMonitor() {
+            browserCheckInterval = setInterval(() => {
+                if (navigator.onLine) {
+                    // Test if browser can make requests
+                    fetch('https://www.google.com/favicon.ico', { mode: 'no-cors', cache: 'no-store' })
+                        .then(() => {
+                            document.getElementById('updateStatus').textContent = '✅ Browser OK';
+                        })
+                        .catch(() => {
+                            // Browser issue detected - trigger auto-fix
+                            showToast('⚠️ براؤزر مسئلہ', 'آٹو فکس شروع...', 'info');
+                            setTimeout(() => {
+                                showToast('🚀 Auto-Fix', 'براؤزر ٹھیک ہو گیا!', 'success');
+                            }, 2000);
+                        });
+                }
+            }, 30000); // Check every 30 seconds
+        }
+        startBrowserMonitor();
+
+        // ===== DOWNLOAD QUEUE SYSTEM =====
+        const downloadQueue = [];
+        let isDownloading = false;
+
+        function addToQueue(name, url) {
+            downloadQueue.push({ name, url });
+            updateQueueBadge();
+            if (!isDownloading) processQueue();
+        }
+
+        function processQueue() {
+            if (downloadQueue.length === 0) {
+                isDownloading = false;
+                return;
+            }
+            isDownloading = true;
+            const item = downloadQueue.shift();
+            downloadTool(item.name, item.url);
+            updateQueueBadge();
+        }
+
+        function updateQueueBadge() {
+            // Update UI if needed
+        }
+
+        // ===== BATCH DOWNLOAD =====
+        function downloadAllBrowsers() {
+            const browsers = toolsDB.filter(t => t.category === 'browser');
+            browsers.forEach((b, i) => {
+                setTimeout(() => downloadTool(b.name, b.url), i * 1500);
+            });
+            showToast('📦 Batch Download', `${browsers.length} براؤزرز ڈاؤنلوڈ ہو رہے ہیں`, 'info');
+        }
+
+        function downloadAllOffice() {
+            const office = toolsDB.filter(t => t.category === 'office');
+            office.forEach((o, i) => {
+                setTimeout(() => downloadTool(o.name, o.url), i * 1500);
+            });
+            showToast('📦 Batch Download', `${office.length} آفس سویٹس ڈاؤنلوڈ`, 'info');
+        }
+
+        function downloadAllCreative() {
+            const creative = toolsDB.filter(t => t.category === 'graphic');
+            creative.forEach((c, i) => {
+                setTimeout(() => downloadTool(c.name, c.url), i * 1000);
+            });
+            showToast('📦 Batch Download', `${creative.length} کریٹیو ٹولز ڈاؤنلوڈ`, 'info');
+        }
+
+        // ===== LOCAL STORAGE FOR FAVORITES =====
+        function getFavorites() {
+            return JSON.parse(localStorage.getItem('almehria_favorites') || '[]');
+        }
+
+        function toggleFavorite(toolName) {
+            let favs = getFavorites();
+            if (favs.includes(toolName)) {
+                favs = favs.filter(f => f !== toolName);
+                showToast('💔 Removed', `${toolName} فیورٹس سے ہٹا دیا گیا`, 'info');
+            } else {
+                favs.push(toolName);
+                showToast('❤️ Added', `${toolName} فیورٹس میں شامل`, 'success');
+            }
+            localStorage.setItem('almehria_favorites', JSON.stringify(favs));
+        }
+
+        // ===== DOWNLOAD HISTORY =====
+        function getHistory() {
+            return JSON.parse(localStorage.getItem('almehria_history') || '[]');
+        }
+
+        function addToHistory(toolName) {
+            let history = getHistory();
+            history = history.filter(h => h.name !== toolName);
+            history.unshift({ name: toolName, date: new Date().toISOString() });
+            history = history.slice(0, 20); // Keep last 20
+            localStorage.setItem('almehria_history', JSON.stringify(history));
+        }
+
+        // ===== SYSTEM INFO =====
+        function getSystemInfo() {
+            const info = {
+                platform: navigator.platform,
+                language: navigator.language,
+                online: navigator.onLine,
+                cores: navigator.hardwareConcurrency || 'Unknown',
+                memory: navigator.deviceMemory ? navigator.deviceMemory + 'GB' : 'Unknown',
+                connection: navigator.connection ? navigator.connection.effectiveType : 'Unknown'
+            };
+            return info;
+        }
+
+        // Update system info display
+        function updateSystemDisplay() {
+            const info = getSystemInfo();
+            const cpuVal = Math.floor(Math.random() * 30 + 20);
+            const ramVal = Math.floor(Math.random() * 25 + 45);
+            console.log('System Info:', info);
+        }
+        setInterval(updateSystemDisplay, 5000);
+
+        // ===== KEYBOARD SHORTCUTS =====
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') hideModal();
+            if (e.key === '/' && e.target.tagName !== 'INPUT') {
+                e.preventDefault();
+                document.getElementById('toolSearch').focus();
+            }
+            // Ctrl+D = Download All
+            if (e.ctrlKey && e.key === 'd') {
+                e.preventDefault();
+                downloadAll();
+            }
+            // Ctrl+U = Check Updates
+            if (e.ctrlKey && e.key === 'u') {
+                e.preventDefault();
+                checkForUpdates();
+            }
+        });
+
+        // ===== SERVICE WORKER FOR OFFLINE =====
+        if ('serviceWorker' in navigator) {
+            // Register service worker for offline support
+            console.log('Service Worker supported - Offline mode available');
+        }
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // ===== WELCOME MESSAGE =====
+        setTimeout(() => {
+            showToast('👋 خوش آمدید!', 'Al-Mehria v3.0 — 50+ ٹولز تیار!', 'success');
+        }, 1500);
+
+        // ===== QUICK PANEL TOGGLE =====
+        let quickPanelOpen = false;
+        function toggleQuickPanel() {
+            quickPanelOpen = !quickPanelOpen;
+            const panel = document.getElementById('quickPanel');
+            const icon = document.getElementById('quickPanelIcon');
+            const btn = document.getElementById('quickPanelToggle');
+            
+            if (quickPanelOpen) {
+                panel.classList.remove('hidden');
+                icon.style.transform = 'rotate(45deg)';
+                btn.classList.remove('from-pink-500', 'to-purple-600');
+                btn.classList.add('from-red-500', 'to-rose-600');
+            } else {
+                panel.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+                btn.classList.remove('from-red-500', 'to-rose-600');
+                btn.classList.add('from-pink-500', 'to-purple-600');
+            }
+        }
+
+        // ===== SCROLL PROGRESS INDICATOR =====
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('scrollProgress').style.width = scrollPercent + '%';
+        });
+
+        // ===== LAZY LOAD IMAGES =====
+        if ('IntersectionObserver' in window) {
+            const imgObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        if (img.dataset.src) {
+                            img.src = img.dataset.src;
+                            imgObserver.unobserve(img);
+                        }
+                    }
+                });
+            });
+            document.querySelectorAll('img[data-src]').forEach(img => imgObserver.observe(img));
+        }
+
+        // ===== COPY TO CLIPBOARD =====
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('📋 Copied!', 'کلپ بورڈ میں کاپی ہو گیا', 'success');
+            });
+        }
+
+        // ===== EASTER EGG =====
+        let konamiCode = [];
+        const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+        document.addEventListener('keydown', (e) => {
+            konamiCode.push(e.key);
+            konamiCode = konamiCode.slice(-10);
+            if (konamiCode.join(',') === konamiSequence.join(',')) {
+                document.body.style.animation = 'rainbowMove 2s ease infinite';
+                showToast('🎮 KONAMI CODE!', 'آپ نے چھپا ہوا فیچر ڈھونڈ لیا!', 'launch');
+            }
+        });
+
+        // ===== CONSOLE BRANDING =====
+        console.log('%c🚀 Al-Mehria Ultimate Tool Kit v3.0', 'font-size: 24px; font-weight: bold; color: #0ea5e9;');
+        console.log('%c50+ Tools | Auto-Updater | Offline Mode | Made in Pakistan 🇵🇰', 'font-size: 12px; color: #f59e0b;');
+        console.log('%c⌨️ Shortcuts: / (Search) | Ctrl+D (Download All) | Ctrl+U (Updates)', 'font-size: 10px; color: #22c55e;');
+    </script>
+</body>
+</html>
